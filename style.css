@@ -1390,3 +1390,33 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 .detail-body .dt-st p { font-size: clamp(.78rem, calc(1px + 1.27vh), 1.08rem); }
 .detail-body .dt-st .dt-st-h { font-size: clamp(.8rem, calc(2px + 1.15vh), 1rem); }
 @media (max-width: 720px) { .detail-body .dt-st p { font-size: .86rem; } .detail-body .dt-st .dt-st-h { font-size: .84rem; } }
+/* 3단 카드의 그림: 남는 높이만큼만, 작으면 작게 */
+.dt-st { justify-content: flex-start; }
+.dt-pic { display: block; flex: 1 1 0; min-height: 30px; max-height: 120px; width: 100%; margin: 2px 0 8px; }
+.dt-pic * { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.dt-pic .f { stroke: var(--accent); }
+.dt-pic .m { stroke: var(--muted); opacity: .55; }
+.dt-pic .b { stroke: var(--bad); }
+.dt-pic .o { stroke: var(--ok); }
+.dt-pic .fill { fill: currentColor; }
+.dt-pic .f.fill { fill: var(--accent); }
+.dt-pic .b.fill { fill: var(--bad); }
+.dt-pic .fillsoft { fill: var(--accent-soft); }
+.dt-pic .dash { stroke-dasharray: 4 4; }
+@media (max-width: 720px) { .dt-pic { flex: none; height: 52px; } }
+/* 세 카드가 그림, 제목, 글 줄을 함께 맞춘다: 그림 크기가 같아진다 */
+.tab-panel.is-detail .dt-story { grid-template-rows: minmax(26px, 1fr) auto auto; row-gap: 0; }
+.dt-st { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: stretch; }
+.dt-pic { height: 100%; min-height: 0; max-height: 120px; margin: 0 0 8px; align-self: stretch; }
+@media (max-width: 720px) {
+  .tab-panel.is-detail .dt-story { grid-template-rows: none; row-gap: 14px; }
+  .dt-st { display: flex; grid-row: auto; }
+  .dt-pic { height: 52px; }
+}
+.dt-pic { contain: size; }
+@media (max-width: 720px) { .dt-pic { contain: none; } }
+/* 사용 흐름 설명도 화면 높이에 따라: 노트북은 촘촘히 */
+.dt-flow li > span:not(.feat-ico):not(.dt-shot) { font-size: clamp(.74rem, calc(1px + 1.2vh), .84rem); line-height: 1.5; }
+.dt-flow li > .dt-shot { min-height: 44px; }
+.dt-scope li { padding: 6px 10px; }
+@media (max-width: 720px) { .dt-flow li > span:not(.feat-ico):not(.dt-shot) { font-size: .8rem; } }
