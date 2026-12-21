@@ -1372,3 +1372,13 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
   .tab-panel.is-detail:not([hidden]), .dz { flex: none; }
   .dz { padding: 14px 0 0; }
 }
+
+/* R1-A 핵심 설계: 겹겹이 감싸는 방어. 바깥 OS 격리, 안쪽 하네스, 가장 안쪽 AI */
+.dz-nest { min-width: 0; }
+.nest-os { position: relative; padding: 12px 14px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.nest-h { margin-top: 8px; padding: 10px 12px 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); }
+.detail-body .nest-lab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: .88rem; font-weight: 600; color: var(--fg); }
+.nest-lab span { font-size: .74rem; font-weight: 400; color: var(--muted); }
+.nest-ai { margin-top: 10px; padding: 8px 0; border: 1px dashed var(--muted); border-radius: 8px; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .12em; color: var(--fg); }
+.detail-body .nest-block { position: absolute; right: 12px; top: 12px; margin: 0; font-size: .7rem; color: var(--bad); }
+@media (max-width: 720px) { .detail-body .nest-block { position: static; margin-top: 8px; } }
