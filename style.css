@@ -1323,3 +1323,45 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
   .dz > section + section { margin-top: clamp(14px, 1.6vh, 22px); padding-top: clamp(14px, 1.6vh, 22px); }
   .dz-box, .dz-ps > div:not(.dz-arrow) { padding: 16px 20px; }
 }
+
+/* 핵심 설계: 정보가 흐르는 3단 그림. 들어오는 쪽은 점선, 거르는 곳은 강조, 결과는 실선 */
+.dz-diag { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0; }
+.dz-node { padding: 14px 12px; border-radius: 10px; text-align: center; }
+.dz-node.src { border: 1px dashed var(--line); }
+.dz-node.key { border: 1px solid var(--accent); background: var(--accent-soft); }
+.dz-node.dst { border: 1px solid var(--line); }
+.detail-body .dz-node .dz-t { margin: 0 0 2px; font-size: .9rem; }
+.detail-body .dz-node .dz-d { font-size: .76rem; line-height: 1.4; }
+.dz-edge { position: relative; width: 64px; height: 30px; display: flex; align-items: flex-start; justify-content: center; }
+.dz-edge::before { content: ""; position: absolute; left: 6px; right: 8px; top: 50%; height: 1px; background: var(--muted); opacity: .6; }
+.dz-edge::after { content: ""; position: absolute; right: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-top: 1px solid var(--muted); border-right: 1px solid var(--muted); transform: rotate(45deg); opacity: .8; }
+.dz-edge span { position: relative; top: -2px; padding: 0 3px; background: var(--bg); font-size: .66rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+/* 섹션 여백: 구분선 위아래를 넉넉히, 큰 화면은 더 */
+.dz > section + section { margin-top: clamp(14px, 2.2vh, 30px); padding-top: clamp(14px, 2.2vh, 30px); }
+.dz-flow span { line-height: 1.5; }
+@media (max-width: 720px) {
+  .dz > section + section { margin-top: 24px; padding-top: 24px; }
+  .dz-diag { grid-template-columns: 1fr; justify-items: stretch; }
+  .dz-edge { width: auto; height: 34px; }
+  .dz-edge::before { left: 50%; right: auto; top: 4px; bottom: 6px; width: 1px; height: auto; }
+  .dz-edge::after { left: 50%; right: auto; top: auto; bottom: 6px; margin: 0 0 0 -3px; transform: rotate(135deg); }
+  .dz-edge span { top: 9px; left: 14px; }
+}
+.dz > section + section { margin-top: clamp(12px, calc(4vh - 22px), 30px); padding-top: clamp(12px, calc(4vh - 22px), 30px); }
+.dz-row { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px; }
+.tab-panel.is-detail:not([hidden]) { padding-top: 14px; }
+.dz-flow { gap: 18px; }
+@media (max-width: 720px) {
+  .dz > section + section { margin-top: 24px; padding-top: 24px; }
+  .dz-row { grid-template-columns: 1fr; }
+}
+.dz-edge { width: 70px; height: auto; min-height: 34px; align-items: flex-end; padding-bottom: 19px; }
+.dz-edge::before, .dz-edge::after { top: auto; bottom: 14px; margin-top: 0; }
+.dz-edge::after { bottom: 11px; }
+.dz-edge span { top: 0; max-width: 66px; white-space: normal; text-align: center; background: none; }
+@media (max-width: 720px) {
+  .dz-edge { width: auto; height: 34px; min-height: 0; padding: 0; justify-content: flex-start; }
+  .dz-edge::before { top: 4px; bottom: 6px; }
+  .dz-edge::after { bottom: 6px; }
+  .dz-edge span { position: absolute; left: calc(50% + 12px); top: 50%; transform: translateY(-50%); max-width: none; white-space: nowrap; text-align: left; }
+}
