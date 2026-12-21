@@ -475,7 +475,7 @@ dialog.detail.tabbed .detail-body {
 .theme-r1a    { background: radial-gradient(120% 140% at 100% 0%, #6b0020 0%, #2a000c 50%, #070003 100%); }
 
 dialog.lightbox {
-  width: min(96vw, 1000px); max-height: 94vh; padding: 0; overflow: auto;
+  width: 96vw; max-width: 1800px; height: 94vh; max-height: 94vh; padding: 0; overflow: hidden;
   border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg);
 }
 dialog.lightbox:focus, dialog.lightbox:focus-visible { outline: none; }
@@ -1334,4 +1334,35 @@ body { padding-bottom: env(safe-area-inset-bottom); }
   html[lang="ja"] .lightbox-head::after { content: "スワイプで詳しく見られます"; }
   .lightbox-body { flex: 1 1 auto; min-height: 0; }
   .lightbox-body img { min-width: 960px; }
+}
+
+/* 크게 보기: 화면을 거의 다 쓰고, 그림은 비율을 지키며 꽉 채운다 */
+dialog.lightbox[open] { display: flex; flex-direction: column; }
+.lightbox-head { flex: none; }
+.lightbox-head .close { margin-left: 0; }
+.lightbox-head p { flex: 1; min-width: 0; }
+.lightbox-body { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.lightbox-body img { width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.lb-rot { display: none; }
+@media (max-width: 720px) {
+  .lightbox-body { display: block; }
+  .lightbox-body img { width: auto; height: auto; min-width: 960px; object-fit: fill; }
+  .lb-rot { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: .8rem; font-weight: 600; color: var(--fg); cursor: pointer; }
+  .lb-rot svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lb-rot .on-on, dialog.lightbox.rot .lb-rot .on-off { display: none; }
+  dialog.lightbox.rot .lb-rot .on-on { display: inline; }
+  dialog.lightbox.rot .lb-rot { border-color: var(--accent); color: var(--accent); }
+  /* 가로로 보기: 그림을 90도 돌려 본문을 꽉 채운다 */
+  dialog.lightbox.rot .lightbox-body { position: relative; overflow: hidden; container-type: size; padding: 0; }
+  dialog.lightbox.rot .lightbox-body img { position: absolute; left: 50%; top: 50%; width: calc(100cqh - 24px); height: calc(100cqw - 24px); min-width: 0; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
+  dialog.lightbox.rot .lightbox-head::after { display: none; }
+}
+/* 폰을 실제로 가로로 들었을 때는 돌리지 않아도 꽉 차게 */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 500px) {
+  dialog.lightbox { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
+  .lightbox-head { padding: 6px 12px; }
+  .lightbox-head::after { display: none; }
+  .lightbox-body { display: flex; padding: 8px; }
+  .lightbox-body img { width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+  .lb-rot { display: none; }
 }
