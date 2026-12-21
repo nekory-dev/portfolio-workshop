@@ -1,11 +1,13 @@
 /* 다크 고정 */
 :root {
-  --bg: #111318;
-  --fg: #f4f4f5;
-  --muted: #b0b7c2;
-  --line: #2a313b;
-  --soft: #1c222b;
-  --accent: #8eafd0;
+  --bg: #11151b;
+  --fg: #f1f5f9;
+  --muted: #a5b0be;
+  --line: #2b3542;
+  --soft: #1b222c;
+  --raise: #202d3b;
+  --accent: #8baed1;
+  --accent-strong: #a9c9ec;
   --accent-soft: #1e2a38;
   --bad: #f28b82;
   --bad-soft: #3c1f1e;
@@ -36,7 +38,7 @@ body {
   background-size: auto, 40px 40px, 40px 40px;
   background-attachment: fixed;
 }
-.nav { background: rgba(17, 19, 24, .85); backdrop-filter: blur(8px); }
+.nav { background: rgba(17, 21, 27, .85); backdrop-filter: blur(8px); }
 
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1382,3 +1384,42 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 .nest-ai { margin-top: 10px; padding: 8px 0; border: 1px dashed var(--muted); border-radius: 8px; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .12em; color: var(--fg); }
 .detail-body .nest-block { position: absolute; right: 12px; top: 12px; margin: 0; font-size: .7rem; color: var(--bad); }
 @media (max-width: 720px) { .detail-body .nest-block { position: static; margin-top: 8px; } }
+
+
+/* ───────── 2차 다듬기: 첫인상, 섹션 제목, 카드, 탭, 이력 ───────── */
+.hero h1 { font-size: clamp(2.2rem, 1.3rem + 2.4vw, 3rem); line-height: 1.22; letter-spacing: -.02em; }
+.hero h1 .accent { color: var(--accent-strong); }
+.hero-lead { font-size: 1rem; }
+.btn-primary span[aria-hidden] { transition: transform .2s ease; }
+.btn-primary:hover span[aria-hidden] { transform: translateX(3px); }
+.section h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(1.45rem, 1.1rem + .9vw, 1.75rem); letter-spacing: -.01em; padding-bottom: 12px; }
+.section h2::before { content: ""; flex: none; width: 4px; height: .9em; border-radius: 2px; background: var(--accent); }
+/* 프로젝트 카드: 이름과 소개는 배너에, 아래는 한 줄 설명과 대표 수치 */
+.card { background: var(--soft); transition: border-color .2s ease, transform .2s ease; }
+.card:hover { border-color: var(--accent); }
+.card:hover .more { text-decoration: none; }
+.card-h { margin: 0; }
+.card-h .open { position: static; }
+.card-h .open:focus-visible { outline: none; }
+.card:has(.open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card .summary { margin: 0 0 14px; color: var(--fg); }
+.card-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.card-stats b { display: block; font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.card-stats span { font-size: .78rem; color: var(--muted); }
+.card .chips li { background: var(--bg); }
+.more span { display: inline-block; transition: transform .2s ease; }
+.card:hover .more span { transform: translateX(4px); }
+/* 상세 창 탭: 선택된 탭에 은은한 배경 */
+.tab { border-radius: 6px 6px 0 0; }
+.tab[aria-selected="true"] { background: var(--accent-soft); }
+.tab:hover:not([aria-selected="true"]) { background: rgba(255, 255, 255, .03); }
+/* 이력과 기술을 PC에서 나란히 */
+.profile-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; }
+.profile-cols .sub-h2 { margin-top: 0; }
+.profile-cols .tech { grid-template-columns: minmax(64px, max-content) minmax(0, 1fr); }
+@media (max-width: 720px) {
+  .profile-cols { grid-template-columns: 1fr; gap: 0; }
+  .profile-cols .sub-h2 { margin-top: 48px; }
+  .card-stats b { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .more span, .btn-primary span[aria-hidden] { transition: none; } }
