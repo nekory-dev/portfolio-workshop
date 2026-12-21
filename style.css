@@ -1347,10 +1347,11 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 @media (max-width: 720px) {
   .lightbox-body { display: block; }
   .lightbox-body img { width: auto; height: auto; min-width: 960px; object-fit: fill; }
-  .lb-rot { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: .8rem; font-weight: 600; color: var(--fg); cursor: pointer; }
+  .lb-rot { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 6px; color: var(--fg); cursor: pointer; }
+  .lb-rot .ph { transition: transform .3s ease; transform-origin: 12px 11px; }
+  dialog.lightbox.rot .lb-rot .ph { transform: rotate(90deg); }
+  .lb-rot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .lb-rot svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .lb-rot .on-on, dialog.lightbox.rot .lb-rot .on-off { display: none; }
-  dialog.lightbox.rot .lb-rot .on-on { display: inline; }
   dialog.lightbox.rot .lb-rot { border-color: var(--accent); color: var(--accent); }
   /* 가로로 보기: 그림을 90도 돌려 본문을 꽉 채운다 */
   dialog.lightbox.rot .lightbox-body { position: relative; overflow: hidden; container-type: size; padding: 0; }
