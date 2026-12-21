@@ -1380,3 +1380,5 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 .nest-ai { margin-top: 10px; padding: 8px 0; border: 1px dashed var(--muted); border-radius: 8px; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .12em; color: var(--fg); }
 .detail-body .nest-block { position: absolute; right: 12px; top: 12px; margin: 0; font-size: .7rem; color: var(--bad); }
 @media (max-width: 720px) { .detail-body .nest-block { position: static; margin-top: 8px; } }
+/* 첫 화면 이름만 한 단계 크게 */
+.hero h1 .accent { display: inline-block; font-size: 1.18em; letter-spacing: -.01em; margin-top: 2px; }
