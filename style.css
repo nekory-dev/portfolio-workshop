@@ -1298,3 +1298,8 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
   .dz-arrow { justify-self: center; transform: rotate(90deg); }
   .dz-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
+/* 섹션을 위에서부터 붙여 쌓는다: 남는 높이를 섹션 사이로 나누지 않는다 */
+.dz { flex: none; justify-content: flex-start; gap: 20px; }
+.tab-panel.is-detail:not([hidden]) { flex: none; }
+.dz-row { gap: 32px; }
+@media (max-width: 720px) { .dz { gap: 22px; } }
