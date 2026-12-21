@@ -482,7 +482,7 @@ dialog.lightbox:focus, dialog.lightbox:focus-visible { outline: none; }
 dialog.lightbox::backdrop { background: rgba(0, 0, 0, .7); }
 .lightbox-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .lightbox-head p { margin: 0; font-size: .9rem; font-weight: 600; }
-.lightbox-body { padding: 16px; overflow-x: auto; }
+.lightbox-body { padding: 16px; overflow: auto; -webkit-overflow-scrolling: touch; }
 .lightbox-body img { display: block; width: 100%; min-width: 560px; height: auto; border-radius: 6px; }
 
 /* 트러블슈팅: 눌러서 펼치기 */
@@ -533,8 +533,10 @@ details.ts dd { margin: 0; }
   .tab-panel > .stats { grid-template-columns: 1fr; }
   .ts-layout { grid-template-columns: 1fr; }
   .seg { align-self: stretch; }
-  .tab-panel.is-arch .arch-img { align-items: center; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
-  .tab-panel.is-arch .arch-img img { flex: none; width: auto; height: 300px; max-width: none; padding: 8px; }
+  /* 모바일: 그림 전체를 칸 폭에 맞춰 보여 주고, 자세히는 크게 보기에서 */
+  .tab-panel.is-arch:not([hidden]), .tab-panel.is-arch > .arch-list, .tab-panel.is-arch .arch-card, .tab-panel.is-arch .arch-thumb, .tab-panel.is-arch .arch-img { flex: none; }
+  .tab-panel.is-arch .arch-img { display: block; }
+  .tab-panel.is-arch .arch-img img { width: 100%; height: auto; padding: 6px; }
   .seg-btn { flex: 1; text-align: center; }
   .tab-panel .points-list li.has-fig, .points-list li.has-fig { grid-template-columns: 1fr; gap: 12px; }
   .pt-fig { justify-self: center; }
@@ -558,7 +560,7 @@ details.ts dd { margin: 0; }
   .facts .chips li { font-size: .74rem; padding: 0 8px; }
   dialog.lightbox { width: 100%; max-width: 100%; max-height: 100%; border-radius: 0; border-left: 0; border-right: 0; }
   .stat b { font-size: 1.05rem; }
-  .lightbox-body::after { content: "좌우로 밀어서 볼 수 있습니다"; display: block; margin-top: 10px; font-size: .8rem; color: var(--muted); position: sticky; left: 0; }
+
   .feature-grid { grid-template-columns: 1fr; }
   .btn { padding: 9px 14px; }
   details.ts dl { grid-template-columns: 1fr; gap: 0; padding-left: 14px; }
@@ -1324,3 +1326,12 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 /* 카드 배너의 객실 칸: 좁아서 타입 코드는 빼고 호수와 투숙객만 */
 .bn-ht .rm small { display: none; }
 .bn-ht .rm b { justify-content: center; }
+@media (max-width: 720px) {
+  dialog.lightbox[open] { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+  .lightbox-head { flex-wrap: wrap; row-gap: 2px; }
+  .lightbox-head::after { content: "밀어서 자세히 볼 수 있습니다"; order: 3; flex-basis: 100%; font-size: .76rem; color: var(--muted); }
+  html[lang="en"] .lightbox-head::after { content: "Drag to explore"; }
+  html[lang="ja"] .lightbox-head::after { content: "スワイプで詳しく見られます"; }
+  .lightbox-body { flex: 1 1 auto; min-height: 0; }
+  .lightbox-body img { min-width: 960px; }
+}
