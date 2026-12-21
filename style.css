@@ -1365,3 +1365,10 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
   .dz-edge::after { bottom: 6px; }
   .dz-edge span { position: absolute; left: calc(50% + 12px); top: 50%; transform: translateY(-50%); max-width: none; white-space: nowrap; text-align: left; }
 }
+/* 남는 높이는 아래에 몰지 않고 위아래로 나눈다: 내용 묶음을 세로 가운데에 */
+.tab-panel.is-detail:not([hidden]) { flex: 1 0 auto; padding-top: 0; }
+.dz { flex: 1 0 auto; justify-content: center; padding: 14px 0 6px; }
+@media (max-width: 720px) {
+  .tab-panel.is-detail:not([hidden]), .dz { flex: none; }
+  .dz { padding: 14px 0 0; }
+}
