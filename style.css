@@ -1303,3 +1303,23 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 .tab-panel.is-detail:not([hidden]) { flex: none; }
 .dz-row { gap: 32px; }
 @media (max-width: 720px) { .dz { gap: 22px; } }
+/* 같은 모달 크기 안에서 밀도 조절: 섹션 사이에 희미한 구분선, 세로가 넉넉한 화면은 글자와 간격을 한 단계 키움 */
+.dz { gap: 0; }
+.dz > section + section { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .06); }
+.dz-box, .dz-ps > div:not(.dz-arrow) { padding: 14px 18px; }
+@media (min-height: 1000px) and (min-width: 721px) {
+  .dz > section + section { margin-top: clamp(16px, 2vh, 26px); padding-top: clamp(16px, 2vh, 26px); }
+  .detail-body .dz-lead { font-size: .98rem; line-height: 1.75; }
+  .detail-body .dz-title { font-size: 1.55rem; margin-bottom: 12px; }
+  .dz-box, .dz-ps > div:not(.dz-arrow) { padding: 18px 20px; }
+  .dz-cmp, .dz-ps { gap: 16px; }
+  .detail-body .dz-t { font-size: .98rem; }
+  .detail-body .dz-d { font-size: .86rem; line-height: 1.6; }
+  .dz-flow strong { font-size: 1rem; }
+  .dz-flow span { font-size: .86rem; }
+}
+@media (max-width: 720px) { .dz > section + section { margin-top: 24px; padding-top: 24px; } }
+@media (min-height: 1000px) and (min-width: 721px) {
+  .dz > section + section { margin-top: clamp(14px, 1.6vh, 22px); padding-top: clamp(14px, 1.6vh, 22px); }
+  .dz-box, .dz-ps > div:not(.dz-arrow) { padding: 16px 20px; }
+}
