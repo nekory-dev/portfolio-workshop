@@ -1382,3 +1382,4 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 @media (max-width: 720px) { .detail-body .nest-block { position: static; margin-top: 8px; } }
 /* 첫 화면 이름만 한 단계 크게 */
 .hero h1 .accent { display: inline-block; font-size: 1.18em; letter-spacing: -.01em; margin-top: 2px; }
+.hero h1 .accent { line-height: 1.12; margin-top: 0; }
