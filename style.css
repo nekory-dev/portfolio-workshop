@@ -1420,3 +1420,10 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 .dt-flow li > .dt-shot { min-height: 44px; }
 .dt-scope li { padding: 6px 10px; }
 @media (max-width: 720px) { .dt-flow li > span:not(.feat-ico):not(.dt-shot) { font-size: .8rem; } }
+/* 그림을 아이콘처럼: 크기는 작게, 도형 안은 은은하게 채움, 옅은 바탕 위에 */
+.dt-pic { max-height: 76px; padding: 8px 0; border-radius: 10px; background: radial-gradient(60% 90% at 50% 50%, rgba(142, 175, 208, .10), transparent 70%); }
+.dt-pic * { stroke-width: 1.8; }
+.dt-pic .f:not(path):not(.fill) { fill: rgba(142, 175, 208, .12); }
+.dt-pic .tint { fill: rgba(142, 175, 208, .28); stroke: var(--accent); }
+.dt-pic .m { opacity: .4; }
+@media (max-width: 720px) { .dt-pic { height: 56px; } }
