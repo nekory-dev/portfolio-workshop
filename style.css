@@ -1423,11 +1423,3 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
   .card-stats b { font-size: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .more span, .btn-primary span[aria-hidden] { transition: none; } }
-/* 사소한 다듬기 */
-:root { --muted: #b4bec9; }
-.card-h { height: 0; line-height: 0; overflow: visible; }
-.card .body { padding-top: 14px; }
-.card .summary { line-height: 1.7; min-height: 3.4em; }
-.tech dt:has(+ dd.act) { align-self: start; padding-top: 1px; }
-.tech .nw { white-space: nowrap; }
-@media (max-width: 720px) { .card .summary { min-height: 0; } }
