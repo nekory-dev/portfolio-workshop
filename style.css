@@ -1383,3 +1383,9 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 /* 첫 화면 이름만 한 단계 크게 */
 .hero h1 .accent { display: inline-block; font-size: 1.18em; letter-spacing: -.01em; margin-top: 2px; }
 .hero h1 .accent { line-height: 1.12; margin-top: 0; }
+
+/* 비공식 안내 (CD PROJEKT RED 사용자 콘텐츠 가이드) */
+.unofficial { background: var(--accent-soft); border-bottom: 1px solid var(--line); color: var(--fg); font-size: 0.82rem; line-height: 1.55; padding: 8px 16px; text-align: center; }
+.unofficial p { margin: 0 auto; max-width: 960px; }
+.unofficial span { color: var(--muted); }
+.foot-note { color: var(--muted); font-size: 0.78rem; line-height: 1.6; margin-top: 8px; }
