@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="t d"><title id="t">CyberPunk 2078 システム構成</title><desc id="d">ブラウザがHTTPSでCaddyに接続する。Caddyは/apiのリクエストをSpring Bootのバックエンドへ、それ以外をnginxの静的ファイルへ送る。バックエンドはMySQL、Gemini API、Secret Managerを使う。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="t d"><title id="t">REDACTED システム構成</title><desc id="d">ブラウザがHTTPSでCaddyに接続する。Caddyは/apiのリクエストをSpring Bootのバックエンドへ、それ以外をnginxの静的ファイルへ送る。バックエンドはMySQL、Gemini API、Secret Managerを使う。</desc>
 <style>
   :root { --bg:#f4f5f6; --box:#ffffff; --line:#8b939c; --fg:#1f2328; --mut:#656d76; --acc:#0b57d0; --accbg:#e6efff; --warn:#b3261e; }
   @media (prefers-color-scheme: dark) {

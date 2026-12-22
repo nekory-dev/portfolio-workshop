@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="t d"><title id="t">CyberPunk 2078 system overview</title><desc id="d">The browser connects to Caddy over HTTPS. Caddy routes /api requests to the Spring Boot backend and everything else to nginx static files. The backend uses MySQL, the Gemini API, and Secret Manager.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="t d"><title id="t">REDACTED system overview</title><desc id="d">The browser connects to Caddy over HTTPS. Caddy routes /api requests to the Spring Boot backend and everything else to nginx static files. The backend uses MySQL, the Gemini API, and Secret Manager.</desc>
 <style>
   :root { --bg:#f4f5f6; --box:#ffffff; --line:#8b939c; --fg:#1f2328; --mut:#656d76; --acc:#0b57d0; --accbg:#e6efff; --warn:#b3261e; }
   @media (prefers-color-scheme: dark) {

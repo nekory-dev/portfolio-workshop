@@ -1387,3 +1387,15 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 /* 비공식 안내 (CD PROJEKT RED 사용자 콘텐츠 가이드) */
 .fan-note { flex: none; margin: 12px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .74rem !important; line-height: 1.6; word-break: keep-all; }
 html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-type { display: none; }
+
+/* REDACTED: 원작 로고와 명칭이 찍힌 부분은 화면에 보이지 않게 */
+/* 개요 배너: 캐릭터 얼굴 쪽만 보이도록 확대(왼쪽 로고와 간판, 아래쪽 재킷 글자는 화면 밖) */
+.theme-cyber > video.banner-media { inset: auto; right: 0; top: 0; width: 189%; height: auto; aspect-ratio: 1600 / 914; object-fit: cover; transform: translateY(-12%); }
+/* 체험판 진입: 오른쪽 어깨의 작은 글자가 밖으로 나가게 살짝 확대 */
+.cpx-vwrap video { transform: scale(1.13); transform-origin: 0 45%; }
+/* 체험판 로딩: 배경 간판 글자를 읽을 수 없게 흐리게 */
+.cpx-s-load::before { display: none; }
+.cpx-lbg { position: absolute; inset: -6%; background: url(images/cp/loading-bg.jpg) center 30% / cover no-repeat; filter: blur(9px) brightness(.8) saturate(1.15); }
+.cpx-lbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 2, 8, .35), rgba(5, 2, 8, .15) 40%, rgba(5, 2, 8, .85) 75%, rgba(5, 2, 8, .95)); }
+.cpx-word .yr { font-size: 3.4cqw; letter-spacing: .08em; right: -2cqw; bottom: -1cqw; }
+@media (max-width: 720px) { .motto-banner.theme-cyber { flex: none; min-height: 0; height: 230px; } }
