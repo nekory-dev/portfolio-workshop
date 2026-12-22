@@ -1386,5 +1386,4 @@ dialog.lightbox[open] { display: flex; flex-direction: column; }
 
 /* 비공식 안내 (CD PROJEKT RED 사용자 콘텐츠 가이드) */
 .fan-note { flex: none; margin: 12px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .74rem !important; line-height: 1.6; word-break: keep-all; }
-html[lang="en"] .fan-note span[lang="en"] { display: none; }
-.foot-note { color: var(--muted); font-size: 0.78rem; line-height: 1.6; margin-top: 8px; }
+html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-type { display: none; }
