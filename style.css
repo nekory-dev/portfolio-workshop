@@ -1462,15 +1462,11 @@ html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-
 .soon-send { padding: 8px 14px; font-size: .85rem; white-space: nowrap; }
 .detail-icon.dh-icon { padding: 5px; border-radius: 12px; background: #0f1b1e; border: 1px solid #1f3a3d; box-sizing: border-box; }
 .motto-banner.theme-devhaul { background: radial-gradient(ellipse at 80% 30%, rgba(18, 157, 146, .35), transparent 60%), #071312; }
-.dh-stage { position: absolute !important; top: 18px; right: 22px; bottom: 18px; width: 52%; display: flex; align-items: center; justify-content: center; }
-.dh-stage img { max-width: 100%; max-height: 100%; border-radius: 10px; border: 1px solid #1f3a3d; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
 .theme-devhaul .motto, .theme-devhaul .motto-label { max-width: 44%; }
 @media (max-width: 720px) {
   .card-soon { min-height: 0; aspect-ratio: 2.2 / 1; }
   .card-soon.is-open { aspect-ratio: auto; }
   .motto-banner.theme-devhaul { flex: none; min-height: 0; }
-  .dh-stage { position: relative !important; inset: auto; display: block; width: 100%; margin-bottom: 14px; }
-  .dh-stage img { display: block; width: 100%; height: auto; max-height: none; }
   .theme-devhaul .motto, .theme-devhaul .motto-label { max-width: none; }
 }
 
@@ -1535,3 +1531,53 @@ html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-
   #p-devhaul .stat-note { padding-top: 8px; }
 }
 .sv-os span { white-space: nowrap; line-height: 1.35; }
+
+
+/* devhaul 개요: 실제 check와 pack 출력을 옮긴 16초 장면 */
+.lvd [class*="lv-a-"] { animation-duration: 16s; }
+.lvd .lv-win { background: #0b1719; border: 1px solid #1f3a3d; color: #d6e4e4; font-family: "JetBrains Mono", Consolas, "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: clamp(7px, min(2.35cqw, 5cqh), 13px); line-height: 1.5; }
+.lvd-bar { flex: none; display: flex; align-items: center; gap: .8cqw; padding: 1.6cqh 1.8cqw; background: #12262a; border-bottom: 1px solid #1f3a3d; }
+.lvd-bar i { width: 1.3cqw; height: 1.3cqw; max-width: 10px; max-height: 10px; border-radius: 50%; background: #2c4a4e; }
+.lvd-bar span { margin-left: auto; margin-right: auto; color: #7f9a9a; font-size: .9em; }
+.lvd-scr { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 2.4cqh 2.6cqw; }
+.lvd-in { flex: none; min-height: 100%; display: grid; align-content: start; }
+.lvd-g, .lvd [class*="lv-a-"]:not(.lvd-sel):not(.on):not(.off) { overflow: hidden; }
+.lvd-sc { grid-area: 1 / 1; }
+.lvd p { margin: 0; white-space: nowrap; }
+.lvd .r { color: #ff7a66; } .lvd .y { color: #f0b429; } .lvd .m { color: #7f9a9a; } .lvd .g { color: #4fd1c5; }
+.lvd-cmd b { color: #4fd1c5; font-weight: 400; }
+.lvd-h { font-weight: 700; margin-top: .3em !important; }
+.lvd-g { margin-top: .55em; } .lvd-g p:not(.lvd-n) { padding-left: 1.2em; }
+.lvd-n { font-weight: 700; }
+.lvd-next { margin-top: .55em !important; color: #4fd1c5; }
+.lvd .a3 { margin-top: .3em; }
+.lvd-pick { position: relative; margin-top: .4em; }
+.lvd-pick p { position: relative; padding-left: .6em; }
+.lvd-sel { position: absolute; left: 0; right: 30%; top: 0; height: 1.5em; border-radius: .3em; background: rgba(79, 209, 197, .16); border-left: 2px solid #4fd1c5; animation-name: lv-d-bar; }
+.lvd-pick .t { display: inline-grid; color: #4fd1c5; } .lvd-pick .t > span { grid-area: 1 / 1; }
+.lvd-pick .on { animation-name: lv-d-on; } .lvd-pick .off { animation-name: lv-d-off; color: #7f9a9a; }
+.lvd-ok { margin-top: .6em !important; }
+.lvd .a1 { animation-name: lv-d-a1; } .lvd .a2 { animation-name: lv-d-a2; } .lvd .a3 { animation-name: lv-d-a3; } .lvd .a4 { animation-name: lv-d-a4; } .lvd .a5 { animation-name: lv-d-a5; } .lvd .a6 { animation-name: lv-d-a6; } .lvd .a7 { animation-name: lv-d-a7; } .lvd .b1 { animation-name: lv-d-b1; } .lvd .b2 { animation-name: lv-d-b2; } .lvd .b3 { animation-name: lv-d-b3; } .lvd .b4 { animation-name: lv-d-b4; } .lvd .b5 { animation-name: lv-d-b5; }
+@keyframes lv-d-a1 { 0%, 0.62% { clip-path: inset(0 100% 0 0); opacity: 0; max-height: 0; } 1.88% { clip-path: inset(0 100% 0 0); opacity: 1; max-height: 12em; } 9.38%, 45.63% { clip-path: inset(0 0 0 0); opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a2 { 0%, 11.88% { opacity: 0; max-height: 0; } 13.44%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a3 { 0%, 14.37% { opacity: 0; max-height: 0; } 15.94%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a4 { 0%, 18.13% { opacity: 0; max-height: 0; } 19.69%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a5 { 0%, 21.88% { opacity: 0; max-height: 0; } 23.44%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a6 { 0%, 25.62% { opacity: 0; max-height: 0; } 27.19%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-a7 { 0%, 30.00% { opacity: 0; max-height: 0; } 31.56%, 45.63% { opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-b1 { 0%, 48.13% { clip-path: inset(0 100% 0 0); opacity: 0; max-height: 0; } 49.38% { clip-path: inset(0 100% 0 0); opacity: 1; max-height: 12em; } 56.88%, 95.63% { clip-path: inset(0 0 0 0); opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-b2 { 0%, 58.75% { opacity: 0; max-height: 0; } 60.31%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-b3 { 0%, 60.62% { opacity: 0; max-height: 0; } 62.19%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-b4 { 0%, 81.25% { opacity: 0; max-height: 0; } 82.81%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-b5 { 0%, 83.75% { opacity: 0; max-height: 0; } 85.31%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
+@keyframes lv-d-bar { 0%, 60.62% { opacity: 0; transform: translateY(0); } 62.50%, 65.00% { opacity: 1; transform: translateY(0); } 66.88%, 68.13% { transform: translateY(100%); } 70.00%, 71.25% { transform: translateY(200%); } 73.13%, 74.38% { transform: translateY(300%); } 76.25%, 80.00% { opacity: 1; transform: translateY(400%); } 81.25%, 100% { opacity: 0; transform: translateY(400%); } }
+@keyframes lv-d-on { 0%, 77.50% { opacity: 1; } 78.13%, 100% { opacity: 0; } }
+@keyframes lv-d-off { 0%, 77.50% { opacity: 0; } 78.13%, 100% { opacity: 1; } }
+@keyframes lv-d-cur { 50% { opacity: 0; } }
+.theme-devhaul .lv { width: 54%; }
+@media (max-width: 720px) { .theme-devhaul .lv { width: 100%; height: 236px; } .lvd .lv-win { font-size: clamp(7px, 2.8cqw, 11px); } }
+@media (prefers-reduced-motion: reduce) {
+  .lvd .sb, .lvd-sel { display: none; }
+  .lvd [class*="lv-a-"] { opacity: 1; clip-path: none; transform: none; }
+  .lvd [class*="lv-a-"] { max-height: none; }
+}
