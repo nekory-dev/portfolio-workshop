@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">DevHaul — developer environment migration</title>
+  <g fill="#129D92" transform="translate(-10 -5)">
+    <!-- Shell and terminal-inspired cutout -->
+    <path fill-rule="evenodd" d="M53 126 82 82Q88 73 100 73H142Q154 73 161 83L189 125Q194 133 187 141 162 165 119 165 75 165 53 145 45 138 53 126ZM107 98H122L147 121 122 144H107L132 121Z"/>
+    <!-- Turtle silhouette, eye cut out -->
+    <path fill-rule="evenodd" d="M39 145Q45 151 55 150 80 173 119 173 167 173 193 139L201 126Q210 111 224 114 242 117 242 134 242 150 224 153L213 155Q204 159 195 169L205 185Q210 193 201 193H186Q180 193 177 188L169 177Q147 185 119 185L99 184 92 189Q88 193 82 193H67Q58 193 62 185L68 175Q43 169 35 149 32 142 39 145ZM228 128A4.5 4.5 0 1 0 228 137A4.5 4.5 0 1 0 228 128Z"/>
+  </g>
+</svg>
