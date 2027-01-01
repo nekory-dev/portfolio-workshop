@@ -1552,10 +1552,16 @@ html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-
 .lvd-next { margin-top: .55em !important; color: #4fd1c5; }
 .lvd .a3 { margin-top: .3em; }
 .lvd-pick { position: relative; margin-top: .4em; }
-.lvd-pick p { position: relative; padding-left: .6em; }
-.lvd-sel { position: absolute; left: 0; right: 30%; top: 0; height: 1.5em; border-radius: .3em; background: rgba(79, 209, 197, .16); border-left: 2px solid #4fd1c5; animation-name: lv-d-bar; }
-.lvd-pick .t { display: inline-grid; color: #4fd1c5; } .lvd-pick .t > span { grid-area: 1 / 1; }
-.lvd-pick .on { animation-name: lv-d-on; } .lvd-pick .off { animation-name: lv-d-off; color: #7f9a9a; }
+.lvd-pick p { position: relative; height: 1.5em; padding-left: 1.4em; white-space: nowrap; }
+.lvd-pick p.sec { padding-left: 3.2em; }
+.lvd-pick .d { display: inline-grid; } .lvd-pick .d > span { grid-area: 1 / 1; }
+.lvd-pick .g, .lvd-cnt .g { color: #4fd1c5; } .lvd-pick .off { color: #7f9a9a; }
+.lvd-pick .nm { display: inline-block; min-width: 9.5em; } .lvd-pick p.sec .nm { min-width: 2.6em; }
+.lvd-pick .sz { color: #cfe3e3; }
+.lvd-cnt { margin-top: .4em !important; padding-left: 1.4em; } .lvd-cnt .t { display: inline-grid; } .lvd-cnt .t > span { grid-area: 1 / 1; }
+.lvd-key { padding-left: 1.4em; }
+.lvd-sel { position: absolute; left: 0; top: 0; height: 1.5em; line-height: 1.5em; font-style: normal; color: #b794f6; animation-name: lv-d-bar; }
+.lvd-pick .on, .lvd-cnt .on { animation-name: lv-d-on; } .lvd-pick .off, .lvd-cnt .off { animation-name: lv-d-off; }
 .lvd-ok { margin-top: .6em !important; }
 .lvd .a1 { animation-name: lv-d-a1; } .lvd .a2 { animation-name: lv-d-a2; } .lvd .a3 { animation-name: lv-d-a3; } .lvd .a4 { animation-name: lv-d-a4; } .lvd .a5 { animation-name: lv-d-a5; } .lvd .a6 { animation-name: lv-d-a6; } .lvd .a7 { animation-name: lv-d-a7; } .lvd .b1 { animation-name: lv-d-b1; } .lvd .b2 { animation-name: lv-d-b2; } .lvd .b3 { animation-name: lv-d-b3; } .lvd .b4 { animation-name: lv-d-b4; } .lvd .b5 { animation-name: lv-d-b5; }
 @keyframes lv-d-a1 { 0%, 0.62% { clip-path: inset(0 100% 0 0); opacity: 0; max-height: 0; } 1.88% { clip-path: inset(0 100% 0 0); opacity: 1; max-height: 12em; } 9.38%, 45.63% { clip-path: inset(0 0 0 0); opacity: 1; max-height: 12em; } 47.50% { opacity: 0; max-height: 12em; } 47.81%, 100% { opacity: 0; max-height: 0; } }
@@ -1570,7 +1576,7 @@ html[lang="en"] .fan-note span[lang="en"], html[lang="en"] .fan-note br:last-of-
 @keyframes lv-d-b3 { 0%, 60.62% { opacity: 0; max-height: 0; } 62.19%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
 @keyframes lv-d-b4 { 0%, 81.25% { opacity: 0; max-height: 0; } 82.81%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
 @keyframes lv-d-b5 { 0%, 83.75% { opacity: 0; max-height: 0; } 85.31%, 95.63% { opacity: 1; max-height: 12em; } 97.50% { opacity: 0; max-height: 12em; } 97.81%, 100% { opacity: 0; max-height: 0; } }
-@keyframes lv-d-bar { 0%, 60.62% { opacity: 0; transform: translateY(0); } 62.50%, 65.00% { opacity: 1; transform: translateY(0); } 66.88%, 68.13% { transform: translateY(100%); } 70.00%, 71.25% { transform: translateY(200%); } 73.13%, 74.38% { transform: translateY(300%); } 76.25%, 80.00% { opacity: 1; transform: translateY(400%); } 81.25%, 100% { opacity: 0; transform: translateY(400%); } }
+@keyframes lv-d-bar { 0%, 60.62% { opacity: 0; transform: translateY(0); } 62.50%, 66.25% { opacity: 1; transform: translateY(0); } 67.50%, 71.25% { transform: translateY(100%); } 72.50%, 80.00% { opacity: 1; transform: translateY(200%); } 81.25%, 100% { opacity: 0; transform: translateY(200%); } }
 @keyframes lv-d-on { 0%, 77.50% { opacity: 1; } 78.13%, 100% { opacity: 0; } }
 @keyframes lv-d-off { 0%, 77.50% { opacity: 0; } 78.13%, 100% { opacity: 1; } }
 @keyframes lv-d-cur { 50% { opacity: 0; } }
