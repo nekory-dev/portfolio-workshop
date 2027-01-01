@@ -767,6 +767,10 @@ details.ts dd { margin: 0; }
 .cpx-chips::-webkit-scrollbar { display: none; }
 .cpx-chip { all: unset; flex: none; cursor: pointer; padding: 2cqw 3cqw; border: 1px solid rgba(8, 145, 178, .6); border-radius: 5cqw; font: 600 2.6cqw/1 var(--mono); color: #22d3ee; white-space: nowrap; }
 .cpx-chip:hover { background: rgba(8, 145, 178, .2); color: #fff; }
+.cpx-chips .cpx-chip { flex: 1 1 auto; min-width: 0; text-align: center; white-space: normal; line-height: 1.25; }
+.cpx-chips { overflow-x: visible; }
+.cpx-chips .cpx-chip:nth-child(2) { border-color: rgba(245, 158, 11, .6); color: #fbbf24; }
+.cpx-chips .cpx-chip:nth-child(2):hover { background: rgba(245, 158, 11, .18); color: #fff; }
 .cpx-inbar { flex: none; display: flex; gap: 2.5cqw; padding: 3cqw 3.5cqw 4cqw; border-top: 1px solid #111827; background: #050505; }
 .cpx-input { flex: 1; min-width: 0; padding: 3.2cqw 3.6cqw; border: 1px solid #1f2937; border-radius: 2.4cqw; background: #0b0f14; font: 500 3cqw/1.3 var(--mono); color: #e5e7eb; outline: none; }
 .cpx-input::placeholder { color: #6b7280; }
